@@ -1,0 +1,18 @@
+---
+const nav = [["Writing","/writing/"],["Projects","/projects/"],["Speaking","/speaking/"],["Community","/community/"],["About","/about/"]];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="wordmark" href="/">DIANA<span>.</span></a>
+  <nav aria-label="Main navigation">{nav.map(([label,href]) => <a class:active={path === href || (href !== "/" && path.startsWith(href))} href={href}>{label}</a>)}</nav>
+  <a class="header-contact" href="mailto:hello@dianatodea.com">Get in touch <span>↗</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</header>
+<script>
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".site-header nav");
+  toggle?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("open") ?? false;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+</script>

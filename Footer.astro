@@ -1,0 +1,9 @@
+---
+import { site } from "../data/site";
+---
+<footer class="site-footer">
+  <a class="wordmark" href="/">DIANA<span>.</span></a>
+  <p>Independent work at the intersection of engineering, open source and community.</p>
+  <div class="footer-links">{site.socials.map(s => <a href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a>)}<a href={`mailto:${site.email}`}>Email ↗</a></div>
+  <small>© {new Date().getFullYear()} Diana Todea. Built for the open web.</small>
+</footer>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ContentCard from "../components/ContentCard.astro";
+import { site, topics, affiliations } from "../data/site";
+import { getCollection } from "astro:content";
+const blog = (await getCollection("blog", ({data}) => !data.draft)).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+const projects = (await getCollection("projects", ({data}) => !data.draft)).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<BaseLayout><Header />
+<main>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> ENGINEERING · OPEN SOURCE · OBSERVABILITY</p>
+  <h1>Building things.<br /><span>Sharing what I learn.</span></h1>
+  <p class="hero-intro">{site.description}</p>
+  <div class="hero-actions"><a class="button button-primary" href="/writing/">Explore the writing <span>↗</span></a><a class="button button-quiet" href="/about/">A little about me</a></div></div>
+  <aside class="hero-aside"><div class="orbit-mark"><span>DT</span><i></i><b></b></div><p class="aside-label">CURRENTLY EXPLORING</p><ul>{topics.slice(0,4).map(t=><li>{t}</li>)}</ul><p class="aside-note">Notes from the workbench, the community and the field.</p></aside>
+  <div class="hero-index"><span>01 / 05</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+<section class="section"><SectionHeading eyebrow="FROM THE NOTEBOOK" title="Latest writing" href="/writing/" />
+{blog.length ? <div class="card-grid">{blog.slice(0,3).map(item=><ContentCard item={item}/>)}</div> : <div class="empty-state"><p>Technical articles, field notes and opinions will appear here.</p><a href="/writing/">Explore the writing index ↗</a></div>}</section>
+<section class="section section-muted"><SectionHeading eyebrow="BUILT, TESTED, LEARNED" title="Selected projects" href="/projects/" />
+{projects.length ? <div class="card-grid">{projects.slice(0,3).map(item=><ContentCard item={item} kind="projects"/>)}</div> : <div class="empty-state"><p>A curated selection of demos, tools and reference architectures — not an unfiltered repository list.</p><a href="/projects/">Explore projects ↗</a></div>}</section>
+<section class="section"><SectionHeading eyebrow="ON STAGE AND IN THE COMMUNITY" title="Speaking & community" />
+<div class="split-feature"><div><p class="feature-number">01 — SPEAKING</p><h3>Ideas tested in front of real engineering communities.</h3><p>Conference talks, workshops, demos, slides and recordings across cloud native, observability and open source.</p><a class="text-link" href="/speaking/">Browse talks ↗</a></div><div><p class="feature-number">02 — COMMUNITY</p><h3>Open source is also people, process and shared ownership.</h3><p>Project contributions, localization, community organizing, accessibility and knowledge sharing.</p><a class="text-link" href="/community/">Explore community work ↗</a></div></div></section>
+<section class="section ecosystem-section"><SectionHeading eyebrow="PROFESSIONAL ECOSYSTEM" title="Where I work and contribute" />
+<p class="section-intro">The organizations and open source communities connected to my work. My personal site remains independent of any one role or employer.</p>
+<div class="ecosystem-grid">{affiliations.map((item,i)=><a class="ecosystem-card" href={item.href} target="_blank" rel="noreferrer"><span class="ecosystem-index">0{i+1}</span><span class="ecosystem-type">{item.type}</span><h3>{item.name}<span>↗</span></h3><p>{item.description}</p></a>)}</div></section>
+<section class="closing-cta"><p class="eyebrow">HAVE SOMETHING INTERESTING IN MIND?</p><h2>Let's compare notes.</h2><p>Open source, observability, engineering or community work — I'm always interested in thoughtful conversations.</p><a class="button button-primary" href={`mailto:${site.email}`}>Get in touch <span>↗</span></a></section>
+</main><Footer /></BaseLayout>

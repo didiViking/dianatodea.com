@@ -1,0 +1,9 @@
+---
+const { item, kind = "writing" } = Astro.props;
+const href = item.data.externalUrl || `/${kind}/${item.slug}/`;
+---
+<article class="content-card">
+  <div class="card-meta"><span>{kind}</span><time>{item.data.date.toLocaleDateString("en",{year:"numeric",month:"short",day:"numeric"})}</time></div>
+  <h3><a href={href}>{item.data.title}</a></h3><p>{item.data.description}</p>
+  <div class="tag-list">{item.data.tags?.slice(0,3).map(tag => <span>{tag}</span>)}</div><a class="card-arrow" href={href}>↗</a>
+</article>

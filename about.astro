@@ -1,0 +1,6 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"; import Header from "../components/Header.astro"; import Footer from "../components/Footer.astro"; import {site,topics} from "../data/site";
+---
+<BaseLayout title="About"><Header /><main class="page-main"><p class="eyebrow">ABOUT</p><h1 class="page-title">Curious by default.<br /><span>Technical by practice.</span></h1>
+<div class="prose intro-prose"><p>I work across engineering, developer relations and open source communities, with a focus on observability and cloud native technologies.</p><p>This site is my independent home for technical writing, projects, talks, experiments and community work. It brings together things I build, things I contribute to and things I learn along the way.</p><p>My professional roles and affiliations are part of the story, but they do not define the boundaries of this site.</p></div>
+<div class="about-topics"><p class="eyebrow">AREAS I WORK AROUND</p><div class="tag-list large">{topics.map(t=><span>{t}</span>)}</div></div><div class="about-contact"><h2>Want to connect?</h2><a class="text-link" href={`mailto:${site.email}`}>{site.email} ↗</a></div></main><Footer /></BaseLayout>
